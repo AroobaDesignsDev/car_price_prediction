@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Car Price Predictor</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <main class="page">
+    <!-- Top banner - add your image file to static/images/banner.jpg -->
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1 style="font-size: 50px;">Car Price Predictor</h1>
+          <p class="subtitle">Estimate selling price using a trained ML model — fast, simple & visual.</p>
+        </div>
+        <div class="hero-image">
+          <!-- Replace the src with your image file inside static/images/ -->
+          <img src="static/Vibrant_Sports_Car-removebg-preview.png" alt="Car banner (add your image at static/images/banner.jpg)">
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <form id="predict-form" class="form-grid">
+        <div class="field">
+          <label for="year">Year</label>
+          <input id="year" name="Year" type="number" min="1990" max="2025" value="2017" required>
+        </div>
+
+        <div class="field">
+          <label for="present_price">Present Price (Lakhs)</label>
+          <input id="present_price" name="Present_Price" type="number" step="0.01" value="9.85" required>
+        </div>
+
+        <div class="field">
+          <label for="driven_kms">Driven Kilometers</label>
+          <input id="driven_kms" name="Driven_kms" type="number" value="6900" required>
+        </div>
+
+        <div class="field">
+          <label for="owner">Previous Owners</label>
+          <select id="owner" name="Owner">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3+</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fuel_type">Fuel Type</label>
+          <select id="fuel_type" name="Fuel_Type">
+            <option value="Petrol">Petrol</option>
+            <option value="Diesel">Diesel</option>
+            <option value="CNG">CNG</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="selling_type">Selling Type</label>
+          <select id="selling_type" name="Selling_type">
+            <option value="Dealer">Dealer</option>
+            <option value="Individual">Individual</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="transmission">Transmission</label>
+          <select id="transmission" name="Transmission">
+            <option value="Manual">Manual</option>
+            <option value="Automatic">Automatic</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="predict-btn" class="btn">Predict Price</button>
+        </div>
+      </form>
+
+      <div id="result" class="result-panel" aria-live="polite" hidden>
+        <div class="result-content">
+          <h3 id="result-text">Predicted Price</h3>
+          <p id="result-value" class="price">—</p>
+          <small id="result-details" class="muted"></small>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Built by Arooba Shahzad · Car Price Prediction</small>
+    </footer>
+  </main>
+
+  <script src="static/script.js"></script>
+</body>
+</html>
